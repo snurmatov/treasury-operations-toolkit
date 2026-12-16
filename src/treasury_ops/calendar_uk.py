@@ -1,12 +1,17 @@
 """UK working-day helpers for payment value dates.
 
-Only the England and Wales bank holidays that fall inside the example
-period are listed. A production system would load the full holiday
+England and Wales bank holidays from December 2025 to January 2027, the
+period the example data covers. A production system would load the full
 calendar from the payment scheme or a market data provider.
 """
 from datetime import date, timedelta
 
 UK_BANK_HOLIDAYS = {
+    date(2025, 12, 25), date(2025, 12, 26),
+    date(2026, 1, 1),
+    date(2026, 4, 3),    # Good Friday
+    date(2026, 4, 6),    # Easter Monday
+    date(2026, 5, 4), date(2026, 5, 25), date(2026, 8, 31),
     date(2026, 12, 25),  # Christmas Day
     date(2026, 12, 28),  # Boxing Day (substitute day, 26 Dec is a Saturday)
     date(2027, 1, 1),    # New Year's Day
