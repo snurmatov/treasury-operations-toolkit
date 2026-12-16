@@ -13,6 +13,7 @@ from src.treasury_ops.margin import flows
 from src.treasury_ops.reconcile import reconcile
 from src.treasury_ops.payments import check_payments
 from src.treasury_ops.confirmations import match_confirmations
+from src.treasury_ops.gilts import accrued_per_100, ex_dividend_date, reconcile_coupons
 import run_daily
 
 VD = date(2026, 12, 15)
@@ -87,7 +88,7 @@ def test_payment_controls():
 
 def test_daily_run_end_to_end():
     with contextlib.redirect_stdout(io.StringIO()):
-        book, recon, margin, lim, pays, conf = run_daily.main()
+        book, recon, margin, lim, pays, conf, bond_conf, coupons = run_daily.main()
     assert len(book) == 14
     assert (recon["status"] == "BREAK").sum() == 3
     assert set(conf.loc[conf.status != "AGREED", "trade_id"]) == {"HLB-IRS-0014", "HLB-IRS-0015"}
@@ -96,8 +97,10 @@ def test_daily_run_end_to_end():
     assert north["undisputed_amount"] == 1_360_000
     assert north["settlement_date"] == date(2026, 12, 16)
     assert lim.set_index("counterparty").loc["Kingsway Capital Markets Ltd", "status"] == "AMBER"
-    assert book.our_mtm.sum() == pytest.approx(-290_603, abs=1)
+    assert book.our_mtm.sum() == pytest.approx(-290_549, abs=1)
     assert (pays["rag"] == "RED").sum() == 4
+    assert dict(zip(bond_conf.trade_id, bond_conf.status)) == {"GT-001": "AGREED", "GT-002": "MISMATCH", "GT-003": "MISSING"}
+    assert set(coupons.loc[coupons.status != "MATCHED", "status"]) == {"SHORT", "NOT_RECEIVED"}
 
 
 def test_confirmation_mismatch_and_late_chase():
@@ -134,3 +137,19 @@ def test_margin_call_after_notification_time_settles_next_working_day():
     assert settlement_date(datetime(2026, 12, 15, 11, 0), "13:00") == date(2026, 12, 15)
     assert settlement_date(datetime(2026, 12, 15, 16, 50), "13:00") == date(2026, 12, 16)
     assert settlement_date(datetime(2026, 12, 24, 16, 0), "13:00") == date(2026, 12, 29)
+
+
+def test_gilt_accrued_cum_and_ex_dividend():
+    # 4% gilt, coupons 22 Jun / 22 Dec; ex-dividend 7 working days before 22 Dec 2026 = 11 Dec.
+    assert ex_dividend_date(date(2026, 12, 22)) == date(2026, 12, 11)
+    cum = accrued_per_100(0.04, date(2031, 12, 22), date(2026, 12, 11))
+    assert cum == pytest.approx(2 * 172 / 183)
+    ex = accrued_per_100(0.04, date(2031, 12, 22), date(2026, 12, 16))
+    assert ex == pytest.approx(-2 * 6 / 183)
+
+
+def test_coupon_short_payment_implies_nominal():
+    h = pd.DataFrame([("G", 0.0425, date(2032, 12, 7), 25_000_000)], columns=["gilt", "coupon", "maturity", "nominal"])
+    r = pd.DataFrame([(date(2026, 12, 7), "G", 425_000.0)], columns=["date", "gilt", "amount"])
+    out = reconcile_coupons(h, r, date(2026, 12, 7), VD)
+    assert out.loc[0, "status"] == "SHORT" and "20,000,000" in out.loc[0, "action"]
