@@ -1,6 +1,10 @@
 area,item,detail
 Confirmations,HLB-IRS-0014,LATE: Chase counterparty today: past the T+1 confirmation deadline
 Confirmations,HLB-IRS-0015,"MISMATCH: Do not approve: check the deal with the dealer, then dispute with the counterparty (fixed rate: ours 3.6800%, theirs 3.8600%)"
+Gilt confirmations,GT-002,"MISMATCH: Do not approve: query with the broker before settlement; accrued ours -3,278.69, broker 96,721.31 (broker may have missed the ex-dividend period); consideration ours 5,039,221.31, broker 5,139,221.31"
+Gilt confirmations,GT-003,MISSING: No broker confirmation: chase before CREST settlement
+Gilt coupons,4.25% Gilt 2032,"SHORT: Received for nominal 20,000,000, we hold 25,000,000: check custody position"
+Gilt coupons,4.50% Gilt 2028,NOT_RECEIVED: Chase the custodian today; check the holding was not sold before the ex-dividend date
 MTM reconciliation,HLB-IRS-0009,Valuation difference: compare curve date and fixing used
 MTM reconciliation,HLB-IRS-0013,Counterparty reports a trade we do not hold: check maturity and booking
 MTM reconciliation,HLB-IRS-0004,Values differ by a factor of 1.25: check notional (static data)
