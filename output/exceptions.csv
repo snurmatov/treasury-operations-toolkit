@@ -1,0 +1,19 @@
+area,item,detail
+Confirmations,HLB-IRS-0014,LATE: Chase counterparty today: past the T+1 confirmation deadline
+Confirmations,HLB-IRS-0015,"MISMATCH: Do not approve: check the deal with the dealer, then dispute with the counterparty (fixed rate: ours 3.6800%, theirs 3.8600%)"
+MTM reconciliation,HLB-IRS-0009,Valuation difference: compare curve date and fixing used
+MTM reconciliation,HLB-IRS-0013,Counterparty reports a trade we do not hold: check maturity and booking
+MTM reconciliation,HLB-IRS-0004,Values differ by a factor of 1.25: check notional (static data)
+MTM reconciliation,HLB-IRS-0015,Valuation difference: compare curve date and fixing used
+MTM reconciliation,HLB-IRS-0007,Trade not on counterparty statement: check trade date and confirmation status (new trades often appear a day later)
+Margin call,Northgate Bank plc,"Call Northgate Bank plc to return GBP 1,250,000 of our posted collateral; then to deliver GBP 190,000; valuation disputed, settle undisputed GBP 1,360,000 and reconcile the breaks (settles 16 Dec: past the 13:00 notification time)"
+Margin call,Eastbrook Securities plc,"Expect call: we deliver GBP 650,000 (settles 16 Dec: past the 13:00 notification time)"
+Credit limit,Kingsway Capital Markets Ltd,AMBER at 82%: Report in daily pack; check before any new trade
+Payments (AMBER),PAY-1001,Still pending: 10 minutes to the internal CHAPS cut-off
+Payments (AMBER),PAY-1002,Needs second approval (four-eyes) before release; Still pending: 10 minutes to the internal CHAPS cut-off
+Payments (RED),PAY-1004,Approved by its own creator: four-eyes control failed; Still pending: 10 minutes to the internal CHAPS cut-off
+Payments (AMBER),PAY-1006,Above the bank's Faster Payments limit: send by CHAPS
+Payments (RED),PAY-1007,Too late for Bacs (needs 2 working days): pay by FPS or CHAPS
+Payments (RED),PAY-1009,Value date 25 Dec is not a UK working day: move it
+Payments (RED),PAY-1010,Possible duplicate of an earlier payment: hold and check
+Payments (AMBER),COL-001,Needs second approval (four-eyes) before release
