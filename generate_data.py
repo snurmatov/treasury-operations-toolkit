@@ -134,4 +134,41 @@ pd.DataFrame(P, columns=["payment_id", "beneficiary", "amount", "scheme", "value
 pd.DataFrame([("opening_reserves", 182_000_000), ("expected_inflows_today", 3_400_000),
               ("operating_buffer", 175_000_000)], columns=["item", "gbp"]).to_csv(
     DATA / "reserves_position.csv", index=False)
+# 8. Gilt holdings in the liquidity buffer (fictional issues; semi-annual coupons).
+G1, G2, G3, G4, G5 = ("3.75% Gilt 2030", "4.25% Gilt 2032", "4.50% Gilt 2028",
+                      "1.25% Gilt 2027", "4.00% Gilt 2031")
+pd.DataFrame([
+    (G1, 0.0375, date(2030, 12, 7),  40_000_000),
+    (G2, 0.0425, date(2032, 12, 7),  25_000_000),
+    (G3, 0.0450, date(2028, 12, 15), 15_000_000),
+    (G4, 0.0125, date(2027, 7, 22),  30_000_000),
+    (G5, 0.0400, date(2031, 12, 22), 20_000_000),
+], columns=["gilt", "coupon", "maturity", "nominal"]).to_csv(DATA / "gilt_holdings.csv", index=False)
+
+# Coupons received in the custody account since 7 December. G2 was paid on
+# GBP 20m nominal, not 25m; today's G3 coupon has not arrived yet.
+pd.DataFrame([(date(2026, 12, 7), G1, 750_000.00), (date(2026, 12, 7), G2, 425_000.00)],
+             columns=["date", "gilt", "amount"]).to_csv(DATA / "custody_coupon_receipts.csv", index=False)
+
+# Gilt purchases traded today for T+1 settlement in CREST, and broker
+# confirmations. GT-002 settles inside G5's ex-dividend period, but the
+# broker shows positive accrued interest; GT-003 has no confirmation yet.
+from src.treasury_ops.gilts import accrued_per_100
+gt = pd.DataFrame([
+    ("GT-001", G4, 0.0125, date(2027, 7, 22), 10_000_000, 98.40, date(2026, 12, 15), date(2026, 12, 16)),
+    ("GT-002", G5, 0.0400, date(2031, 12, 22), 5_000_000, 100.85, date(2026, 12, 15), date(2026, 12, 16)),
+    ("GT-003", G1, 0.0375, date(2030, 12, 7),  8_000_000, 99.62, date(2026, 12, 15), date(2026, 12, 16)),
+], columns=["trade_id", "gilt", "coupon", "maturity", "nominal", "clean_price", "trade_date", "settle_date"])
+gt.to_csv(DATA / "gilt_trades.csv", index=False)
+bc = []
+for t in gt.itertuples():
+    if t.trade_id == "GT-003":
+        continue
+    ai = accrued_per_100(t.coupon, t.maturity, t.settle_date)
+    if t.trade_id == "GT-002":                  # broker ignored the ex-dividend rule
+        ai = t.coupon * 100 / 2 * (t.settle_date - date(2026, 6, 22)).days / (date(2026, 12, 22) - date(2026, 6, 22)).days
+    acc = round(t.nominal * ai / 100, 2)
+    bc.append((t.trade_id, t.nominal, t.clean_price, acc, round(t.nominal * t.clean_price / 100 + acc, 2)))
+pd.DataFrame(bc, columns=["trade_id", "nominal", "clean_price", "accrued_interest", "consideration"]).to_csv(
+    DATA / "gilt_confirmations.csv", index=False)
 print("Synthetic data written to", DATA)
