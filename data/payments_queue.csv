@@ -1,0 +1,12 @@
+payment_id,beneficiary,amount,scheme,value_date,purpose,created_by,approved_by,status
+PAY-1001,Oakfield Joinery Ltd (loan drawdown),2500000,CHAPS,2026-12-15,Loan drawdown,A. Khan,R. Patel,PENDING
+PAY-1002,Marlow Dental Group (loan drawdown),750000,CHAPS,2026-12-15,Loan drawdown,J. Smith,,PENDING
+PAY-1003,Solicitors client account (property purchase),1180000,CHAPS,2026-12-15,Completion funds,R. Patel,L. Brown,RELEASED
+PAY-1004,Brook Facilities Ltd,120000,CHAPS,2026-12-15,Supplier invoice,L. Brown,L. Brown,PENDING
+PAY-1005,Northern Cloud Services,45600,FPS,2026-12-15,Supplier invoice,J. Smith,,RELEASED
+PAY-1006,Greenline Vehicle Finance,400000,FPS,2026-12-15,Asset finance payout,A. Khan,R. Patel,PENDING
+PAY-1007,Staff payroll December,310000,BACS,2026-12-16,Payroll top-up,HR system,R. Patel,PENDING
+PAY-1008,Supplier batch run 52,186400,BACS,2026-12-18,Supplier payments,AP system,L. Brown,PENDING
+PAY-1009,Harbour Lane Bank (Bank of England reserves account),5000000,CHAPS,2026-12-25,Liquidity transfer,A. Khan,R. Patel,PENDING
+PAY-1010,Northern Cloud Services,45600,FPS,2026-12-15,Supplier invoice,J. Smith,,PENDING
+PAY-1011,Kestrel Print Ltd,8250,FPS,2026-12-15,Supplier invoice,J. Smith,,RELEASED

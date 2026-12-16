@@ -1,0 +1,15 @@
+trade_id,counterparty,direction,notional,fixed_rate,trade_date,start_date,maturity_date,purpose
+HLB-IRS-0001,Northgate Bank plc,PAY_FIXED,20000000,0.0285,2023-03-10,2023-03-10,2028-03-10,Fixed-rate mortgage hedge
+HLB-IRS-0002,Northgate Bank plc,PAY_FIXED,35000000,0.041,2024-06-03,2024-06-03,2031-06-03,Fixed-rate mortgage hedge
+HLB-IRS-0003,Northgate Bank plc,RECEIVE_FIXED,15000000,0.0445,2025-01-20,2025-01-20,2028-01-20,Fixed-rate deposit hedge
+HLB-IRS-0004,Northgate Bank plc,PAY_FIXED,25000000,0.0372,2026-02-16,2026-02-16,2033-02-16,Fixed-rate mortgage hedge
+HLB-IRS-0005,Thames Markets Ltd,PAY_FIXED,12000000,0.0335,2025-09-01,2025-09-01,2030-09-01,Asset finance hedge
+HLB-IRS-0006,Thames Markets Ltd,RECEIVE_FIXED,10000000,0.0398,2026-04-14,2026-04-14,2029-04-14,Fixed-rate deposit hedge
+HLB-IRS-0007,Thames Markets Ltd,PAY_FIXED,8000000,0.0366,2026-12-15,2026-12-15,2031-12-15,New mortgage hedge traded today
+HLB-IRS-0008,Eastbrook Securities plc,PAY_FIXED,30000000,0.0455,2024-01-08,2024-01-08,2034-01-08,Fixed-rate mortgage hedge
+HLB-IRS-0009,Eastbrook Securities plc,PAY_FIXED,18000000,0.039,2025-05-27,2025-05-27,2032-05-27,Fixed-rate mortgage hedge
+HLB-IRS-0010,Eastbrook Securities plc,RECEIVE_FIXED,22000000,0.035,2026-07-01,2026-07-01,2029-07-01,Fixed-rate deposit hedge
+HLB-IRS-0011,Kingsway Capital Markets Ltd,RECEIVE_FIXED,16000000,0.0475,2023-10-02,2023-10-02,2030-10-02,Fixed-rate deposit hedge
+HLB-IRS-0012,Kingsway Capital Markets Ltd,PAY_FIXED,14000000,0.026,2022-04-04,2022-04-04,2029-04-04,Fixed-rate mortgage hedge
+HLB-IRS-0014,Thames Markets Ltd,PAY_FIXED,6000000,0.0361,2026-12-11,2026-12-11,2031-12-11,New mortgage hedge
+HLB-IRS-0015,Northgate Bank plc,PAY_FIXED,10000000,0.0368,2026-12-14,2026-12-14,2033-12-14,New mortgage hedge

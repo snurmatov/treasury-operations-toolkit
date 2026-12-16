@@ -1,0 +1,5 @@
+counterparty,csa_type,threshold_cpty,threshold_ours,mta,rounding,collateral_balance,notification_time
+Northgate Bank plc,VM CSA (2016),0,0,100000,10000,-1250000.0,13:00
+Thames Markets Ltd,VM CSA (2016),0,0,100000,10000,330000.0,13:00
+Eastbrook Securities plc,VM CSA (2016),0,0,250000,50000,-1190000.0,13:00
+Kingsway Capital Markets Ltd,Legacy CSA (2014),1000000,1000000,500000,100000,0.0,13:00
